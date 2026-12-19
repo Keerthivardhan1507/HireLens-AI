@@ -1,31 +1,62 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HireLens · Recruitment workspace</title>
-<link rel="stylesheet" href="/static/style.css"></head>
-<body><header><div><b class="brand"><i>◒</i> HireLens</b><span>Recruitment workspace</span><button id="demo">Load sample role</button></div></header>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HireLens · Hiring dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#7761fa"/><g fill="none" stroke="white" stroke-width="4" stroke-linecap="round"><circle cx="18" cy="18" r="9"/><path d="M25 25l6 6M14 18l3 3 5-6"/></g></svg>HireLens</div>
+<button id="menu" aria-expanded="false" data-i="grid">Menu</button><small>WORKSPACE</small>
+<nav>
+<button id="matches" data-i="grid">Overview</button>
+<button id="short" data-i="star">Shortlist <b id="badge">0</b></button>
+<button id="post" data-i="doc">Job posting</button>
+</nav>
+<small>HIRING TOOLS</small>
+<button id="edit" data-i="tune">Role settings</button>
+<button id="demo" data-i="play">Load sample role</button>
+<div class="bottom"><button id="help" data-i="help">Review guide</button>
+<div class="profile"><span class="avatar">KV</span><div>Recruiter<span>Local workspace</span></div></div></div>
+</aside>
 <main>
-<small>HIRING DESK &nbsp; / &nbsp; NEW SEARCH</small>
-<h1 id="title">Find your shortlist</h1>
-<p id="hint">Start with a job description, then review the evidence behind each match.</p>
-<div class="grid">
-<section>
-<h2>01 &nbsp; Role brief</h2>
-<textarea id="jd" maxlength="12000" placeholder="Paste the job description here…" aria-label="Job description"></textarea>
-<button id="generate" class="primary">Analyze role &nbsp; →</button>
-<p class="note">The brief and uploaded resume text go to Groq. Use authorized data only. Results clear on refresh.</p>
-<div id="rubric" hidden><hr><h2>02 &nbsp; Review criteria</h2><p>Adjust each requirement and its relative weight. Set zero to exclude.</p>
-<div id="weights"></div><button id="add">+ Add criterion</button>
-<hr><h2>03 &nbsp; Screen resumes</h2>
-<label class="drop">↑ &nbsp; Choose or drop resumes<input type="file" multiple id="files" accept=".txt,.pdf,.docx"><p>PDF, DOCX or TXT · 5 MB each · up to 10</p></label>
-<button class="primary" id="run">Approve & screen</button></div>
-<p id="status" role="status"></p>
-</section>
-<section>
-<nav><button id="matches" class="active">Candidates</button><button id="post">Job posting</button></nav>
+<header><span data-i="brief">Hiring workspace</span><span> / </span><b id="crumb">Overview</b><button id="new" data-i="plus">New role</button></header>
+<div class="content">
+<div class="hero"><div><div class="line"><h1 id="title">Hiring overview</h1><span id="sample">Sample data</span></div>
+<p id="hint"></p></div><button class="primary" id="upload" data-i="upload">Upload resumes</button></div>
 <div id="pool">
-<div class="metrics"><div>Reviewed<strong id="count">0</strong></div><div>Shortlisted<strong id="saved">0</strong></div><div>Check manually<strong id="errors">0</strong></div></div>
-<div class="toolbar"><label><input type="checkbox" id="blind"> Hide filenames</label><label><input type="checkbox" id="only"> Shortlist only</label></div>
-<div id="rows"></div>
+<div class="metrics">
+<div><span data-i="users">Reviewed</span><strong id="count">0</strong><div class="track"><i id="done"></i></div></div>
+<div><span data-i="star">Shortlisted</span><strong id="saved">0</strong><div class="track"><i id="selected"></i></div></div>
+<div><span data-i="alert">Manual review</span><strong id="errors">0</strong><div class="track"><i id="flagged"></i></div></div>
+<div><span data-i="chart">Avg. coverage</span><strong id="avg">—</strong><div class="track"><i id="average"></i></div></div>
 </div>
-<div id="ad" hidden><h2>Posting draft</h2><textarea id="copytext" aria-label="Posting draft" placeholder="Analyze a role to generate a posting."></textarea><button id="copy">Copy posting</button><h2>Recommended channels</h2><div id="channels"></div></div>
-</section></div></main><script src="/static/app.js"></script></body></html>
+<section class="card">
+<div class="toolbar"><h2 id="heading">Candidates</h2><label class="search" data-i="search"><input id="search" type="search" placeholder="Search candidates" aria-label="Search candidates"></label>
+<select id="sort" aria-label="Sort candidates"><option value="high">Highest coverage</option><option value="low">Lowest coverage</option><option value="name">Name A–Z</option></select>
+<label class="blind"><input type="checkbox" id="blind"> Hide names</label></div>
+<div class="columns"><span>Candidate</span><span>Coverage</span><span>Demonstrated</span><span>Status</span><span>Shortlist</span></div>
+<div id="rows"></div>
+<footer>Coverage measures documented evidence. <button id="guide">How it works</button></footer>
+</section></div>
+<section id="ad" class="card" hidden><h2>Job posting draft</h2><textarea id="copytext" aria-label="Posting draft"></textarea><button id="copy" class="primary">Copy posting</button><h2>Recommended channels</h2><div id="channels"></div></section>
+<p id="status" role="status"></p>
+</div></main>
+<dialog id="setup"><div class="line"><h2>Role settings</h2><button data-close aria-label="Close">×</button></div>
+<label>Job description<textarea id="jd" maxlength="12000" placeholder="Paste the job description here…"></textarea></label>
+<button id="generate" class="primary">Analyze role</button>
+<div id="rubric" hidden><h3>Screening criteria</h3><p>Set relative weights from 0 to 100. Zero excludes a criterion. Editing a requirement clears previous results.</p>
+<div id="weights"></div><button id="add">+ Add criterion</button>
+<h3 id="batch">Resume batch</h3><label class="drop">Choose or drop up to 10 resumes<input type="file" multiple id="files" accept=".txt,.pdf,.docx"><p id="fileinfo">PDF, DOCX or TXT · 5 MB per file</p></label>
+<button class="primary" id="run">Approve & screen</button></div>
+<p>Live analysis sends the brief and resume text to Groq. Use authorized data only. Refreshing clears your results.</p><p role="status" id="feedback"></p>
+</dialog>
+<dialog id="drawer"><div class="line"><h2 id="person"></h2><button data-close aria-label="Close">×</button></div><div id="report"></div></dialog>
+<dialog id="info"><div class="line"><h2>Review guide</h2><button data-close aria-label="Close">×</button></div>
+<p>Start a new role or explore the fictional sample. Select a name to verify evidence, then use the star to shortlist.</p>
+<h3>Weighted coverage</h3><p>Demonstrated skills receive full weight, mentions receive half, and unverified criteria receive zero. Missing evidence does not establish a lack of skill. The average excludes failed reviews.</p>
+<p>Manual review counts files that could not be assessed. Hiding names masks row labels only. Excerpts can still contain identifying information.</p>
+<p>This local session resets on refresh. Live analysis sends text to Groq.</p></dialog>
+<script src="/static/app.js"></script></body></html>
+
