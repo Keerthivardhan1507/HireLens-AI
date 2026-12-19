@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+pydantic
+python-dotenv
+groq
+pypdf
+python-docx
+httpx
+pytest
