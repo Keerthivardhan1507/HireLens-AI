@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 from submission_guard import limit_requests
+from history import router as history_router
 from groq import Groq
 from pydantic import BaseModel, Field, ValidationError
 from typing import Literal
@@ -19,6 +20,7 @@ from pypdf import PdfReader
 ROOT = Path(__file__).parent
 load_dotenv(ROOT / ".env")
 app = FastAPI(title="HireLens")
+app.include_router(history_router)
 if os.getenv('VERCEL'):
     app.middleware('http')(limit_requests)
 
@@ -134,5 +136,6 @@ def review(file: UploadFile, criteria: list[str] = Form()):
         if item.status == "unverified" or not item.quote or item.quote not in resume:
             item.status, item.quote, item.reason = "unverified", "", "No verified excerpt. Check manually."
     return result
+
 
 

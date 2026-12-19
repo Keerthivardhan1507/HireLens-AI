@@ -45,3 +45,13 @@ Single-user local prototype. No authentication or persistent candidate storage. 
 ~~~
 
 
+
+## Optional MySQL 8 support
+
+The public demo runs without MySQL. For local or hosted persistence, create an empty database, select it and run schema.sql once with a provisioning account. Give a dedicated application user SELECT, INSERT and DELETE on screenings only. Set MYSQL_HOST, MYSQL_PORT, MYSQL_DATABASE, MYSQL_USER and MYSQL_PASSWORD in .env locally or as server-side production variables on your host. For remote hosts TLS certificate verification is required. MYSQL_CA optionally points to a trusted provider CA file. Never expose a laptop database to the internet.
+
+Restart FastAPI after configuration. Open Saved reviews and choose Save current review. Each save creates an independent snapshot. After refresh, use Saved reviews to open or delete a snapshot. This stores role information, criteria, weights, filenames, evidence excerpts, questions and shortlist selections. It excludes the original file bytes.
+
+Access depends on a 30-day HTTP-only cookie. This is a prototype without user accounts. Data remains in MySQL after the cookie expires, so delete test snapshots before clearing cookies. Only use fictional records. Before real use, add authentication, retention controls and storage quotas.
+
+To run the integration test against a configured test database in PowerShell, set $env:RUN_MYSQL_TESTS='1' and run .\.venv\Scripts\python -m pytest -q.

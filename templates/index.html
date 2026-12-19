@@ -15,7 +15,7 @@
 <button id="post" data-i="doc">Job posting</button>
 </nav>
 <small>HIRING TOOLS</small>
-<button id="edit" data-i="tune">Role settings</button>
+<button hidden id="historyMenu" data-i="doc">Saved reviews</button><button id="edit" data-i="tune">Role settings</button>
 <button id="demo" data-i="play">Load sample role</button>
 <div class="bottom"><button id="help" data-i="help">Review guide</button>
 <div class="profile"><span class="avatar">KV</span><div>Recruiter<span>Browser session</span></div></div></div>
@@ -50,7 +50,7 @@
 <div id="weights"></div><button id="add">+ Add criterion</button>
 <h3 id="batch">Resume batch</h3><label class="drop">Choose or drop up to 10 resumes<input type="file" multiple id="files" accept=".txt,.pdf,.docx"><p id="fileinfo">PDF, DOCX or TXT · 4 MB per file</p></label>
 <button class="primary" id="run">Approve & screen</button></div>
-<p>Live analysis sends the brief and resume text to Groq. Use fictional resumes only for this demo. Refreshing clears your results.</p><p role="status" id="feedback"></p>
+<p>Live analysis sends the brief and resume text to Groq. Use fictional resumes only for this demo. Refreshing clears unsaved results.</p><p role="status" id="feedback"></p>
 </dialog>
 <dialog id="drawer"><div class="line"><h2 id="person"></h2><button data-close aria-label="Close">×</button></div><div id="report"></div></dialog>
 <dialog id="info"><div class="line"><h2>Review guide</h2><button data-close aria-label="Close">×</button></div>
@@ -58,6 +58,14 @@
 <h3>Weighted coverage</h3><p>Demonstrated skills receive full weight, mentions receive half, and unverified criteria receive zero. Missing evidence does not establish a lack of skill. The average excludes failed reviews.</p>
 <p>Manual review counts files that could not be assessed. Hiding names masks row labels only. Excerpts can still contain identifying information.</p>
 <p>This browser session resets on refresh. Live analysis sends text to Groq.</p></dialog>
-<script src="/static/app.js"></script></body></html>
+<dialog id="historyDialog">
+<div class="line"><h2>Saved reviews</h2><button data-close aria-label="Close">×</button></div>
+<p>Save a copy of the role, weights, posting, filenames, evidence and shortlist in MySQL. Original files are excluded. Use fictional data only.</p>
+<p>Access uses this browser's cookie for 30 days. Clearing cookies loses access. Delete saved copies here before clearing cookies.</p>
+<button class="primary" id="saveReview">Save current review</button>
+<p role="status" id="historyStatus"></p><div id="historyList"></div>
+</dialog>
+<script src="/static/app.js"></script><script src="/static/history.js"></script></body></html>
+
 
 
