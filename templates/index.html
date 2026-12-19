@@ -18,7 +18,7 @@
 <button id="edit" data-i="tune">Role settings</button>
 <button id="demo" data-i="play">Load sample role</button>
 <div class="bottom"><button id="help" data-i="help">Review guide</button>
-<div class="profile"><span class="avatar">KV</span><div>Recruiter<span>Local workspace</span></div></div></div>
+<div class="profile"><span class="avatar">KV</span><div>Recruiter<span>Browser session</span></div></div></div>
 </aside>
 <main>
 <header><span data-i="brief">Hiring workspace</span><span> / </span><b id="crumb">Overview</b><button id="new" data-i="plus">New role</button></header>
@@ -48,15 +48,16 @@
 <button id="generate" class="primary">Analyze role</button>
 <div id="rubric" hidden><h3>Screening criteria</h3><p>Set relative weights from 0 to 100. Zero excludes a criterion. Editing a requirement clears previous results.</p>
 <div id="weights"></div><button id="add">+ Add criterion</button>
-<h3 id="batch">Resume batch</h3><label class="drop">Choose or drop up to 10 resumes<input type="file" multiple id="files" accept=".txt,.pdf,.docx"><p id="fileinfo">PDF, DOCX or TXT · 5 MB per file</p></label>
+<h3 id="batch">Resume batch</h3><label class="drop">Choose or drop up to 10 resumes<input type="file" multiple id="files" accept=".txt,.pdf,.docx"><p id="fileinfo">PDF, DOCX or TXT · 4 MB per file</p></label>
 <button class="primary" id="run">Approve & screen</button></div>
-<p>Live analysis sends the brief and resume text to Groq. Use authorized data only. Refreshing clears your results.</p><p role="status" id="feedback"></p>
+<p>Live analysis sends the brief and resume text to Groq. Use fictional resumes only for this demo. Refreshing clears your results.</p><p role="status" id="feedback"></p>
 </dialog>
 <dialog id="drawer"><div class="line"><h2 id="person"></h2><button data-close aria-label="Close">×</button></div><div id="report"></div></dialog>
 <dialog id="info"><div class="line"><h2>Review guide</h2><button data-close aria-label="Close">×</button></div>
 <p>Start a new role or explore the fictional sample. Select a name to verify evidence, then use the star to shortlist.</p>
 <h3>Weighted coverage</h3><p>Demonstrated skills receive full weight, mentions receive half, and unverified criteria receive zero. Missing evidence does not establish a lack of skill. The average excludes failed reviews.</p>
 <p>Manual review counts files that could not be assessed. Hiding names masks row labels only. Excerpts can still contain identifying information.</p>
-<p>This local session resets on refresh. Live analysis sends text to Groq.</p></dialog>
+<p>This browser session resets on refresh. Live analysis sends text to Groq.</p></dialog>
 <script src="/static/app.js"></script></body></html>
+
 

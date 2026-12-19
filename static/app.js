@@ -168,7 +168,7 @@ function score(r) {
 function load(role) {
   $('files').value=''
   $('sample').hidden=!sample
-  $('fileinfo').textContent='PDF, DOCX or TXT · 5 MB per file'
+  $('fileinfo').textContent='PDF, DOCX or TXT · 4 MB per file'
   $('title').textContent=role.title
   $('hint').textContent='Review the criteria, screen a batch and open each candidate’s evidence.'
   $('weights').replaceChildren()
@@ -216,7 +216,7 @@ $('run').onclick=async()=>{
       body.append('file',file)
       active.forEach(f=>body.append('criteria',f.firstChild.value.trim()))
       try{
-        if(file.size>5000000)throw Error('File exceeds 5 MB.')
+        if(file.size>4000000)throw Error('File exceeds 4 MB.')
         Object.assign(r,await api('/review',{body}))
       }catch(e){r.error=e.message}
       results.push(r);render()
@@ -248,3 +248,4 @@ sidebar.addEventListener('click',event=>{
   sidebar.classList.toggle('open',expanded)
   $('menu').setAttribute('aria-expanded',expanded)
 })
+
