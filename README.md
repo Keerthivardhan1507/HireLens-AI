@@ -2,6 +2,10 @@
 
 A hackathon project for evidence-based resume review and job posting assistance with FastAPI and Groq.
 
+[Open HireLens](https://hirelens-ai-phi.vercel.app) · [Watch the 3-minute 14-second demo](https://drive.google.com/file/d/1FV-BJTKElWJQtZbhRjoTSrx7afzXykzw/view)
+
+The dashboard opens with six fictional profiles. Click a name to inspect evidence or star a row to shortlist. To try live analysis, choose **New role** and use fictional data only. The public demo sends job and resume text to Groq. Refreshing resets the session.
+
 ## Setup
 
 Use Python 3.13 and uv. From the repository root run these commands in PowerShell.
@@ -39,4 +43,5 @@ Single-user local prototype. No authentication or persistent candidate storage. 
 ~~~powershell
 .\.venv\Scripts\python -m pytest -q
 ~~~
+
 
