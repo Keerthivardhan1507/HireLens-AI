@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HireLens · Recruitment workspace</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body><header><div><b class="brand"><i>◒</i> HireLens</b><span>Recruitment workspace</span><button id="demo">Load sample role</button></div></header>
+<main>
+<small>HIRING DESK &nbsp; / &nbsp; NEW SEARCH</small>
+<h1 id="title">Find your shortlist</h1>
+<p id="hint">Start with a job description, then review the evidence behind each match.</p>
+<div class="grid">
+<section>
+<h2>01 &nbsp; Role brief</h2>
+<textarea id="jd" maxlength="12000" placeholder="Paste the job description here…" aria-label="Job description"></textarea>
+<button id="generate" class="primary">Analyze role &nbsp; →</button>
+<p class="note">The brief and uploaded resume text go to Groq. Use authorized data only. Results clear on refresh.</p>
+<div id="rubric" hidden><hr><h2>02 &nbsp; Review criteria</h2><p>Adjust each requirement and its relative weight. Set zero to exclude.</p>
+<div id="weights"></div><button id="add">+ Add criterion</button>
+<hr><h2>03 &nbsp; Screen resumes</h2>
+<label class="drop">↑ &nbsp; Choose or drop resumes<input type="file" multiple id="files" accept=".txt,.pdf,.docx"><p>PDF, DOCX or TXT · 5 MB each · up to 10</p></label>
+<button class="primary" id="run">Approve & screen</button></div>
+<p id="status" role="status"></p>
+</section>
+<section>
+<nav><button id="matches" class="active">Candidates</button><button id="post">Job posting</button></nav>
+<div id="pool">
+<div class="metrics"><div>Reviewed<strong id="count">0</strong></div><div>Shortlisted<strong id="saved">0</strong></div><div>Check manually<strong id="errors">0</strong></div></div>
+<div class="toolbar"><label><input type="checkbox" id="blind"> Hide filenames</label><label><input type="checkbox" id="only"> Shortlist only</label></div>
+<div id="rows"></div>
+</div>
+<div id="ad" hidden><h2>Posting draft</h2><textarea id="copytext" aria-label="Posting draft" placeholder="Analyze a role to generate a posting."></textarea><button id="copy">Copy posting</button><h2>Recommended channels</h2><div id="channels"></div></div>
+</section></div></main><script src="/static/app.js"></script></body></html>
